@@ -1,5 +1,6 @@
 package com.example.blood.connect.service;
 
+import com.example.blood.connect.dto.LoginRequest;
 import com.example.blood.connect.dto.RegisterRequest;
 import com.example.blood.connect.model.User;
 import com.example.blood.connect.repository.UserRepository;
@@ -37,4 +38,15 @@ public class UserService {
         repository.save(user);
    
   }
+
+  public void login(LoginRequest request) {
+  User user = repository.findByEmail(request.getEmail())
+      .orElseThrow(() -> new ResponseStatusException(
+          HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+
+  if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+    throw new ResponseStatusException(
+        HttpStatus.UNAUTHORIZED, "Invalid email or password");
+  }
+}
 }

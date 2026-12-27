@@ -1,5 +1,6 @@
 package com.example.blood.connect.controller;
 
+import com.example.blood.connect.dto.LoginRequest;
 import com.example.blood.connect.dto.RegisterRequest;
 import com.example.blood.connect.service.UserService;
 
@@ -31,7 +32,12 @@ public String register(@Valid @RequestBody RegisterRequest request) {
 return "You are Registered!"; 
 }
 
-
+@PostMapping("/login")
+public String login(@Valid @RequestBody LoginRequest request) {
+    service.login(request);
+    
+    return "You are LOGGED IN!";
+}
 
 
 
